@@ -1,10 +1,10 @@
-import {NotificationContainer} from "react-notifications"
-import MainRoute from "./router/main-route";
+import { NotificationContainer } from "react-notifications";
+import Mainlayout from "./layout/main-layout";
 
 function App() {
   return (
     <>
-      <MainRoute />
+      <Mainlayout />
       <NotificationContainer />
     </>
   );

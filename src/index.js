@@ -6,6 +6,9 @@ import { PersistGate } from "redux-persist/integration/react";
 import { store, persistor } from "./store/store.ts";
 import App from './App';
 import { BrowserRouter } from 'react-router-dom';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import 'bootstrap/dist/js/bootstrap.bundle.js';
+import 'react-notifications/lib/notifications.css';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(

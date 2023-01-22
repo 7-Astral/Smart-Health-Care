@@ -3,3 +3,29 @@
   margin: 0;
   padding: 0;
 }
+body{
+  width: 100vw;
+  height: 100vh;
+  background-color:#FFFFFF;
+  overflow: hidden;
+}
+
+
+#root{
+  width: 100%;
+  height: 100%;
+}
+.wrapper{
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: scroll;
+  scroll-behavior: smooth;
+  scroll-snap-type:y mandatory;
+  &::-webkit-scrollbar {
+    width:8px;  
+  }             
+  &::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.30);     
+    border-radius:18px;       
+  }
+}

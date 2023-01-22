@@ -1,0 +1,18 @@
+.FooterContainer{
+    width:100%;
+    height:330px;
+    position: relative;
+    .Oval1{
+        position: absolute;
+        left:-30px;
+        bottom: -5px;
+    }
+    .Oval2{
+        position: absolute;
+        left:-5px;
+        bottom: -5px;
+    }
+}
+.FooterWrapper{
+    margin: 0 78px;
+}
