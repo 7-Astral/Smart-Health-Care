@@ -1,0 +1,161 @@
+.DList {
+  border: 1px solid #f0f0f0;
+  margin-bottom: 1.875rem;
+  position: relative;
+  z-index:20;
+  .DListWrapper {
+    padding: 1.5rem;
+    background-color: #fff;
+    .DList-Info {
+      display: flex;
+      .info-left {
+        display: flex;
+        flex: 1;
+        .docto-img {
+          margin-right: 20px;
+          width: 150px;
+          img {
+            border-radius: 5px;
+            max-width: 100%;
+            height: auto;
+            transition:.2s linear;
+            &:hover{
+              transform: scale(1.1);
+            }
+          }
+        }
+        .docto-info {
+          h4 {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 3px;
+          }
+          p {
+            font-size: 14px;
+            color: #757575;
+            margin-bottom: 15px;
+          }
+          h5 {
+            color: #20c0f3;
+            margin-bottom: 8px;
+            font-size: 14px;
+          }
+          .rating {
+            margin-bottom: 8px;
+          }
+          .clinic-info {
+            p {
+              color: #757575;
+              font-size: 14px;
+              margin-bottom: 25px;
+            }
+          }
+          .DF ul {
+            list-style: none;
+            display: flex;
+            padding: 0;
+            li {
+              padding: 0;
+            }
+          }
+          .DF li img {
+            border-radius: 5px;
+            width: 40px;
+            padding-right: 5px;
+          }
+          .clinic-details ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            li {
+              display: inline-block;
+              padding-right: 5px;
+            }
+          }
+        }
+        .clinic-service span {
+          border: 1px solid #ccc;
+          border-radius: 4px;
+          display: inline-block;
+          font-size: 12px;
+          padding: 3px 10px;
+          margin-left: 5px;
+        }
+      }
+    }
+    .info-right {
+      max-width: 205px;
+      flex: 1;
+      .info1 {
+        margin-bottom: 15px;
+        .ul {
+          display: block;
+        }
+      }
+      .info2 {
+        .btn1 {
+          background-color: #fff;
+          border: 2px solid #20c0f3;
+          border-radius: 4px;
+          color: #20c0f3;
+          display: block;
+          font-size: 14px;
+          font-weight: 500;
+          letter-spacing: 1px;
+          padding: 10px 10px;
+          text-align: center;
+          text-transform: uppercase;
+          width: 100%;
+          text-decoration: none;
+        }
+        .btn2 {
+          background-color: #4caf50;
+          border: 2px solid #20c0f3;
+          border-radius: 4px;
+          color: #fff;
+          display: block;
+          font-size: 14px;
+          font-weight: 500;
+          letter-spacing: 1px;
+          padding: 10px 9px;
+          text-align: center;
+          text-transform: uppercase;
+          width: 100%;
+          margin-top: 15px;
+          text-decoration: none;
+        }
+      }
+    }
+  }
+}
+
+.item-content {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  svg {
+    padding: 4px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    color: #272b41;
+    &:hover {
+      background-color: #20c0f3;
+      color: #fff;
+      cursor: pointer;
+    }
+  }
+  button{
+    padding: 0;
+    min-width:24px;
+  }
+}
+@media only screen and (max-width: 767.98px) {
+  .DList-Info,
+  .info-left,
+  .DF {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+}

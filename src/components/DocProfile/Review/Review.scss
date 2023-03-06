@@ -1,0 +1,30 @@
+.reviewWrapper {
+  border-bottom: 1px solid #f5f7fc;
+  margin-top: 20px;
+  padding-bottom: 30px;
+  ul {
+    li {
+      list-style: none;
+    }
+    margin: 0;
+    padding: 0;
+  }
+}
+.review {
+  margin-left: 16px;
+  width: 100%;
+  div {
+    span {
+      display: inline-block;
+      font-weight: 600;
+      color: #272b41;
+      text-transform: capitalize;
+    }
+  }
+  p {
+    color: #757575;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    font-size: 14px;
+  }
+}

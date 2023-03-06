@@ -4,6 +4,7 @@ import AuthActionTypes from "./auth.types";
 const INITIAL_STATE = {
     loading: false,
     signinSuccess: null,
+    signupSuccess:false,
     errorMessage: null,
     user: null,
 };
@@ -24,6 +25,20 @@ const authReducer = (state = INITIAL_STATE, action) => {
                 signinSuccess: action.payload.signinSuccess,
                 loading: action.payload.loading,
                 errorMessage: action.payload.err,
+            };
+        case AuthActionTypes.SIGNUP_FAILURE:
+            return {
+                ...state,
+                signupSuccess: action.payload.signupSuccess,
+                loading: action.payload.loading,
+                errorMessage: action.payload.err,
+            };
+        case AuthActionTypes.SIGNUP_SUCCESS:
+            return {
+                ...state,
+                signupSuccess: action.payload.signupSuccess,
+                loading: action.payload.loading,
+                user: action.payload.user,
             };
         case AuthActionTypes.SIGN_OUT:
             return {

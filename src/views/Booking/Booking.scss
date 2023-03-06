@@ -1,0 +1,82 @@
+.booking {
+  padding-top: 100px;
+  background-color: #f5f6f9;
+}
+.card {
+  border: 3px solid #f0f0f0;
+  margin-bottom: 1.875rem;
+  .card-container {
+    padding: 1rem 1rem;
+    display: flex;
+    flex-direction: row;
+    box-shadow: rgba(0, 0, 0, 0.1) 0px 20px 25px -5px,
+      rgba(0, 0, 0, 0.04) 0px 10px 10px -5px;
+    img {
+      width: 80px;
+      height: 80px;
+      margin-right: 15px;
+    }
+  }
+}
+.slotList {
+  overflow-y: auto;
+  display: flex;
+  height: 235px;
+  flex-direction: column;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  .slot {
+    margin: 8px;
+    padding: 8px;
+    width: 250px;
+    border: 3px solid #e91e63;
+    border-radius: 5px;
+    text-align: center;
+    background-color: #f8bbd0;
+    &:hover {
+      background-color: #e91e63;
+      border: 3px solid #f0f0f0;
+      border-radius: 5px;
+      color: #f0f0f0 !important;
+      outline: 0;
+    }
+    &:hover > p {
+      color: #f0f0f0;
+    }
+    p {
+      margin-bottom: 0 !important;
+      color: #e91e63;
+      font-weight: 580;
+    }
+  }
+}
+.slot1 {
+  margin: 8px;
+  padding: 8px;
+  width: 250px;
+  border: 3px solid #e91e63;
+  border-radius: 5px;
+  text-align: center;
+  background-color: #e91e63;
+  &:hover {
+    background-color: #e91e63;
+    border: 3px solid #f0f0f0;
+    border-radius: 5px;
+    color: #f0f0f0 !important;
+    outline: 0;
+  }
+  &:hover > p {
+    color: #f0f0f0;
+  }
+  p {
+    margin-bottom: 0 !important;
+    color: #f0f0f0;
+    font-weight: 580;
+  }
+}
+.css-u0soqy-MuiPickerStaticWrapper-root {
+  // box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+  box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+}

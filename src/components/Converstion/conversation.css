@@ -1,0 +1,27 @@
+.convoImg{
+    object-fit: cover;
+    height:40px;
+    width:40px;
+    border-radius: 50%;
+
+}
+.conversation{
+    display:flex;
+    margin-top:9px;
+    align-items: center;
+    padding:8px;
+    cursor: pointer;
+}
+.conversation:hover{
+    /* background-color: rgb(207, 207, 207); */
+    background-color: #c8e6c9;
+    border-radius: 5px;
+}
+.conversation:hover .convoName{
+   color: #357A38;
+}
+.convoName{
+    font-size:16px;
+    font-weight:500;   
+    margin-left:19px; 
+}

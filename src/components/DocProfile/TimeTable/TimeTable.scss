@@ -1,0 +1,17 @@
+.TimeTableWrapper {
+  padding: 20px;
+  margin-bottom: 0;
+}
+.WeekList {
+  display: flex;
+  justify-content: space-between;
+  .time-item {
+    color: #757575;
+  }
+}
+@media screen and (max-width: 370px) {
+  .WeekList {
+    display: flex;
+    flex-direction: column;
+  }
+}

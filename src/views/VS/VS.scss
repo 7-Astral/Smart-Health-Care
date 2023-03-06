@@ -1,0 +1,56 @@
+.vsWrapper{
+    margin-top: 90px;
+    padding: 30px;
+}
+.vfooter {
+    width: 730px;
+    background-color: #fff;
+    padding: 15px;
+  }
+  
+  .item-content {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+  }
+  .call-end {
+    button {
+      height: 42px;
+      padding: 0;
+      min-width: 24px;
+      background-color: #fff;
+      &:hover {
+        background-color: #fff;
+      }
+    }
+    svg {
+      height: 40px;
+      color: #fff;
+      width: 40px;
+      border-radius: 50%;
+      padding: 8px;
+      background-color: #f06060 !important;
+    }
+  }
+  .call-end1 {
+    button {
+      height: 42px;
+      padding: 0;
+      min-width: 24px;
+      background-color: #fff;
+      &:hover {
+        background-color: #fff;
+      }
+    }
+    svg {
+      height: 40px;
+      color: #fff;
+      width: 40px;
+      border-radius: 50%;
+      padding: 8px;
+      background-color: #303030 !important;
+      &:hover {
+        background-color: #4caf50 !important;
+      }
+    }
+  }

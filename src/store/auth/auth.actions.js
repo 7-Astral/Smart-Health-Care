@@ -19,3 +19,17 @@ export const userSignOut = (payload) => ({
     type: AuthActionTypes.SIGN_OUT,
     payload,
 });
+
+export const userSignup=(payload)=>({
+    type:AuthActionTypes.SIGNUP_START,
+    payload,
+})
+
+export const userSignupSuccess=(payload)=>({
+    type:AuthActionTypes.SIGNUP_SUCCESS,
+})
+
+export const userSignupFailure = (payload) => ({
+    type: AuthActionTypes.SIGNUP_FAILURE,
+    payload,
+});

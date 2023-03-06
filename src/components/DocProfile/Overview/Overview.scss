@@ -1,0 +1,56 @@
+.about-doc {
+  h4 {
+    margin-bottom: 12px;
+  }
+  p {
+    margin-bottom: 1rem;
+  }
+}
+.edu-doc {
+  h4 {
+    margin-bottom: 15px;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .education-list {
+    li {
+      position: relative;
+      display: flex;
+      .edu-li {
+        background: #fff;
+        height: 10px;
+        left: 4px;
+        margin: 0;
+        padding: 0;
+        position: absolute;
+        top: 4px;
+        width: 10px;
+        z-index: 1;
+        .circle {
+          background-color: rgba(32, 192, 243, 0.2);
+          border-radius: 50%;
+          height: 12px;
+          width: 12px;
+          border: 2px solid #20c0f3;
+        }
+      }
+      
+    }
+  }
+}
+.line {
+    margin-top: 5px;
+    border: 2px solid rgb(216 216 216);
+    height: 98%;
+    position: absolute;
+    left: 8px;
+    z-index: 0;
+    margin: 0;
+    padding: 0;
+    top: 6px;
+    width: 2px;
+  }

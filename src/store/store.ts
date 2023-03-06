@@ -7,7 +7,7 @@ import createSagaMiddleware from "redux-saga";
 import { rootSaga } from "./root-saga";
 
 import {rootReducer} from "./root-reducer"
- 
+import sessionStorage from "redux-persist/lib/storage/session";
 export type RootState = ReturnType<typeof rootReducer>;
 
 declare global {
@@ -22,7 +22,7 @@ type ExtendedPersistConfig = PersistConfig<RootState> & {
 
 const persistConfig: ExtendedPersistConfig = {
     key: "root",
-    storage,
+    storage:sessionStorage,
     whitelist: [],
 };
 

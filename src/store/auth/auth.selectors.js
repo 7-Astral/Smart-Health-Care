@@ -8,5 +8,6 @@ export const selectSigninStatus = createSelector([selectAuth], (auth) => {
         loading: auth.loading,
         error: auth.errorMessage,
         user: auth.user,
+        auth:auth,
     };
 });

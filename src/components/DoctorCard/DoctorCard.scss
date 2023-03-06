@@ -1,0 +1,88 @@
+.our-doctors-card {
+  background: rgba(232, 246, 255, 0.4);
+  border: 1px solid rgba(231, 237, 255, 0.5);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.doctors-header {
+  position: relative;
+}
+.doctors-header img {
+  border-radius: 10px 10px 0 0;
+}
+
+.img-fluid {
+  max-width:400px;
+  height: auto;
+}
+
+
+.doctors-header .img-overlay {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #1B5D92;
+    border-radius: 110px;
+    padding: 5px 10px;
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+}
+.doctors-body {
+    background: #FFFFFF;
+    border-radius: 0px 0px 10px 10px;
+    padding: 10px;
+}
+.doctors-body .rating {
+    font-size: 12px;
+}
+
+.rating {
+    list-style: none;
+    margin: 0 0 7px;
+    padding: 0;
+    width: 100%;
+}
+.average-ratings {
+    background: #1C5B90;
+    border-radius: 70px;
+    color: #fff;
+    padding: 1px 15px;
+    margin-left: 10px;
+}
+.doctors-body p {
+    color: #204892;
+    font-weight: 500;
+    margin-bottom: 0;
+    font-size: 12px;
+}
+.doctors-body .location {
+    padding: 20px 0;
+}
+.d-flex {
+    display: -ms-flexbox!important;
+    display: flex!important;
+}
+.doctors-body .location p {
+    font-size: 14px;
+    color: #000000;
+}
+.doctors-body .view-btn {
+    background: #E8F6FF;
+    border: 1px solid #E8EEFF;
+    box-sizing: border-box;
+    border-radius: 30px;
+    color: rgba(41, 68, 129, 0.9);
+    padding: 10px 0;
+}
+.book-btn {
+    background-color: #0de0fe;
+    border: 2px solid #0de0fe;
+    color: #fff;
+    font-size: 13px;
+    text-align: center;
+    display: block;
+    font-weight: 500;
+    padding: 6px;
+}

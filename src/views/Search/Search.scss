@@ -1,0 +1,49 @@
+.searchWrapper {
+  margin-top: 90px;
+  padding: 120px 0 0;
+  background-color: #f5f6f9;
+  .container-fluid {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+}
+
+.filter {
+  border: 1px solid #f0f0f0;
+  margin-bottom: 1.875rem;
+  flex-direction: column;
+  background-color: #fff;
+  border-radius: 0.25rem;
+  .card-top {
+    padding: 10px;
+    border-bottom: 1px solid #f0f0f0;
+    h4 {
+      margin-bottom: 0;
+    }
+  }
+  .card-bottom {
+    padding: 15px;
+
+    .filter-widget {
+      label {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        color: #666;
+      }
+      h4 {
+        font-size: 1rem;
+        color: #272b41;
+        font-weight: 500;
+      }
+    }
+    button {
+      background-color: #03acf2 !important;
+      border: 1px solid #03acf2;
+      color: #fff;
+      font-size: 16px;
+      &:hover {
+        background-color: #0de0fe;
+      }
+    }
+  }
+}

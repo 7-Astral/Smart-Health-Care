@@ -1,14 +1,14 @@
 import { http } from "../../services/app/app.service";
 
 const UserService = {
-  
+
     /**
      * User Sign in
      * @param {object} signInData - the signin payload
      */
     signIn: (signInData) => {
         return http
-            .post("/", signInData)
+            .post("/user/login", signInData)
             .then((res) => res.data)
             .catch((error) => ({ error }));
     },
@@ -19,10 +19,23 @@ const UserService = {
      */
     signUp: (signUpData) => {
         return http
-            .post("/", signUpData)
+            .post("/user/registerUser", signUpData)
             .then((res) => res.data)
             .catch((error) => ({ error }));
     },
+
+    saveMessage: (messageData) => {
+        return http
+            .post("/", messageData)
+            .then(res => res.data)
+            .catch(error => ({ error }));
+    },
+
+    getMessage: (messageId) => {
+        return http
+            .get("/", messageId)
+            .then(res => res.data).catch(error => ({ error }))
+    }
 };
 
 export default UserService;

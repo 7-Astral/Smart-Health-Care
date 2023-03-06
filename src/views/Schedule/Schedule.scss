@@ -1,0 +1,60 @@
+.scheduleContainer {
+  margin-top: 100px;
+  position: relative;
+  z-index: 15;
+}
+.rbc-day-bg {
+  border-left: 0px solid #70757a;
+}
+.rbc-label {
+  color: #70757a;
+}
+.rbc-time-view {
+  border: 0 !important;
+}
+.rbc-time-header {
+  border: 0 !important;
+}
+.rbc-time-header-content {
+  border: 0 !important;
+}
+.rbc-header {
+  border: 0 !important;
+  padding-bottom: 15px;
+  span {
+    font-size: 20px;
+    color: #70757a;
+  }
+}
+.rbc-row-content {
+  padding-top: 15px;
+  padding-bottom: 5px;
+}
+.rbc-row {
+  border: 0;
+}
+.rbc-toolbar {
+  button {
+    color: #3c4043 !important;
+  }
+}
+.rbc-btn-group {
+  button {
+    border: 1px solid #70757a !important;
+    border-radius: 2px !important;
+    margin-right: 15px !important;
+  }
+}
+
+.rbc-time-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.rbc-time-content::-webkit-scrollbar-track {
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+}
+
+.rbc-time-content::-webkit-scrollbar-thumb {
+  background-color: darkgrey;
+  outline: 1px solid slategrey;
+}

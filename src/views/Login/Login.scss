@@ -1,35 +1,35 @@
-.LoginContainer {
-  width: 100vw;
-  height:100vh;
-  background-color: #ffffff;
-  padding: 30px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
+// .LoginContainer {
+//   width: 100vw;
+//   height:100vh;
+//   background-color: #ffffff;
+//   padding: 30px;
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+//   margin-top: 70px;
+// }
+.LoginContainer{
+    margin-top: 90px !important;
+    padding-top: 30px;
 }
-
 .LoginWrapper {
-  display: flex;
-  flex-direction: row;
-  margin-left: 50px;
-  margin-right: 50px;
-  margin-top: 10px;
-  gap: 20px;
   width: 100%;
   justify-content: space-around;
 }
-
+.rw{
+  display: flex;
+  justify-content:space-evenly;
+  flex-direction:'row-reverse'
+}
 .LoginForm {
-  width: 50%;
-  border: 2px solid #03acf2;
-  background-color: #ffffff;
-  border-radius: 10px;
-  padding: 60px;
+  //border: 2px solid #03acf2;
+ // background-color: #ffffff;
+  //border-radius: 10px;
+  //padding:40px;
   z-index: 20;
   h3 {
-    margin-top: 40px;
-    margin-bottom: 40px;
+    margin-top: 30px;
+    margin-bottom: 30px;
     text-align: center;
   }
   .LoginFormInput {
@@ -62,8 +62,8 @@
     color: rgba(0, 0, 0, 0.54);
     border: 1px solid rgba(0, 0, 0, 0.42);
     border-radius: 15px;
-    margin-top: 25px;
-    margin-bottom: 25px;
+    margin-top: 20px;
+    margin-bottom: 20px;
     box-shadow: 0 3px 4px 0 rgba(0, 0, 0, 0.25);
     &:hover {
       background-color: #ffffff;
@@ -76,19 +76,47 @@
   }
 }
 
+// .LoginIlustrate {
+//   width: 40%;
+//   padding: 45px;
+
+//   div {
+//     width: 100%;
+//     img {
+//       width: 80%;
+//       height: 21vw;
+//       max-width: 470px;
+//       max-height: 370;
+//       min-width: 260px;
+//       min-height: 250px;
+//     }
+//   }
+//   h2 {
+//     color: #00579b;
+//     margin-top: 50px;
+//     margin-left: 40px;
+//     letter-spacing: 1px;
+//   }
+
+//   p {
+//     width: 100%;
+//     max-width: 500px;
+//     margin-top: 25px;
+//     margin-bottom: 25px;
+//     text-align: center;
+//     line-height: 22px;
+//   }
+// }
+
+
 .LoginIlustrate {
-  width: 40%;
-  padding: 45px;
+padding:45px;
 
   div {
     width: 100%;
     img {
-      width: 80%;
-      height: 21vw;
-      max-width: 470px;
-      max-height: 370;
-      min-width: 260px;
-      min-height: 250px;
+      max-width:100%;
+      height: auto;
     }
   }
   h2 {
@@ -107,3 +135,13 @@
     line-height: 22px;
   }
 }
+
+@media only screen and (max-width: 992px){
+  .rw{
+      flex-direction: column-reverse !important;
+  }
+}
+
+
+
+

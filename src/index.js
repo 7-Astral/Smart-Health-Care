@@ -9,6 +9,9 @@ import { BrowserRouter } from 'react-router-dom';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.js';
 import 'react-notifications/lib/notifications.css';
+import "react-big-calendar/lib/css/react-big-calendar.css";
+import "react-big-calendar/lib/addons/dragAndDrop/styles.css";
+import "rsuite/dist/rsuite.min.css";
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
