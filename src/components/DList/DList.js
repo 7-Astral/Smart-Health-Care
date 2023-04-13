@@ -9,7 +9,7 @@ import CallIcon from "@mui/icons-material/Call";
 import ChatOutlinedIcon from "@mui/icons-material/ChatOutlined";
 import BookmarkAddOutlinedIcon from "@mui/icons-material/BookmarkAddOutlined";
 
-function DList({ option, handleOpen }) {
+function DList({ option, handleOpen, address, name, service,file,doctor }) {
   return (
     <div className="DList">
       <div className="DListWrapper">
@@ -17,13 +17,13 @@ function DList({ option, handleOpen }) {
           <div className="info-left">
             <div className="docto-img">
               <img
-                src="https://doccure.dreamguystech.com/react/template/210634dca875b5880520c51b4577e6aa.jpg"
+              src={file}
                 alt=""
               />
             </div>
             <div className="docto-info">
-              <h4>Dr.Ruby Perrin</h4>
-              <p>MDS - Periodontology and Oral Implantology,BDS</p>
+              <h4>{name}</h4>
+              <p>{service?.spec}</p>
               <h5>Dentist</h5>
               <div className="rating">
                 <StarBorderIcon
@@ -45,7 +45,7 @@ function DList({ option, handleOpen }) {
               <div className="clinic-info">
                 <p>
                   <LocationOnIcon color={"#757575"} />
-                  New York, USA
+                  {address?.state + "," + address?.country}
                 </p>
               </div>
               <div className="DF">
@@ -71,8 +71,7 @@ function DList({ option, handleOpen }) {
                 </ul>
               </div>
               <div className="clinic-service">
-                <span>Dental Fillings</span>
-                <span>Whitneing</span>
+                <span>{service.service}</span>
               </div>
             </div>
           </div>
@@ -81,7 +80,7 @@ function DList({ option, handleOpen }) {
               <ul>
                 <li>98%</li>
                 <li>17 Feedback</li>
-                <li>Florida, USA</li>
+                <li>{address.city + "  " + address.state}</li>
                 <li>$300 - $1000 </li>
               </ul>
             </div>
@@ -95,24 +94,17 @@ function DList({ option, handleOpen }) {
                     disableElevation
                     onClick={handleOpen}
                   >
-                    <CallIcon fontSize="large" />
-                  </Button>
-                  <Button
-                    variant="contained"
-                    disableElevation
-                    onClick={handleOpen}
-                  >
                     <VideocamIcon fontSize="large" />
                   </Button>
                 </div>
               ) : (
-                <Link to="/profile" style={{ textDecoration: "none" }}>
+                <Link to="/profile" state={{doctor:doctor}}style={{ textDecoration: "none" }}>
                   <Button className="btn1" variant="contained" disableElevation>
                     View Profile
                   </Button>
                 </Link>
               )}
-              <Link to="/booking" style={{ textDecoration: "none" }}>
+              <Link to="/booking" state={{doctor:doctor}} style={{ textDecoration: "none" }}>
                 {" "}
                 <Button
                   className="btn2"
@@ -121,10 +113,10 @@ function DList({ option, handleOpen }) {
                   style={
                     option
                       ? {
-                          backgroundColor: "#15558d",
-                          borderColor: "#15558d",
-                          width: "100%",
-                        }
+                        backgroundColor: "#15558d",
+                        borderColor: "#15558d",
+                        width: "100%",
+                      }
                       : { width: "100%" }
                   }
                 >

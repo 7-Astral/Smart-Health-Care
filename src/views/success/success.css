@@ -1,0 +1,60 @@
+.success-page-cont {
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    display: flex;
+}
+.card {
+    position: relative;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    min-width: 0;
+    word-wrap: break-word;
+    background-color: #fff;
+    background-clip: border-box;
+    border: 1px solid rgba(0,0,0,.125);
+    border-radius: .25rem;
+}
+.card {
+    border: 1px solid #f0f0f0;
+    margin-bottom: 1.875rem;
+}
+.success-card .card-body {
+    padding: 50px 20px;
+}
+h1, h2, h3, h4, h5, h6 {
+    color: #272b41;
+    font-weight: 500;
+}
+
+    
+.breadcrumb-bar {
+    background-color: #15558d;
+    padding: 15px 0;
+    height:70px
+  }
+  .breadcrumb-bar .breadcrumb-title {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    margin: -5px 0 0;
+  }
+  .page-breadcrumb ol {
+    background-color: transparent;
+    font-size: 12px;
+    margin-bottom: 0;
+    padding: 0;
+  }
+  .page-breadcrumb ol li a {
+    color: #fff;
+  }
+  .page-breadcrumb ol li.active {
+    color: #fff;
+  }
+  .page-breadcrumb .breadcrumb-item + .breadcrumb-item:before {
+  color: #fff;
+  font-size: 10px;
+  }
+  

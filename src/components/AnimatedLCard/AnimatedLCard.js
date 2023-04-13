@@ -15,7 +15,7 @@ function AnimatedLCard() {
                     </div>
                 </div>
 
-                <div style={{ display: "flex", gap: "30px",justifyContent:'center' }} className="mflex">
+                <div style={{ display: "flex", gap: "30px", justifyContent: 'center' }} className="mflex">
                     <div className="col-lg-4 col-md-6" style={{ display: "flex" }}>
                         <div className="looking-box hvr-bounce-to-bottom" style={{ width: "100%" }}>
                             <div className="looking-icon">
@@ -24,7 +24,7 @@ function AnimatedLCard() {
                                 </div>
                             </div>
                             <div className="looking-info">
-                                <Link to="/patient/search-doctor" className="looking-link" style={{ textDecoration: 'none' }}>
+                                <Link to="/search" className="looking-link" style={{ textDecoration: 'none' }}>
                                     Visit a Doctor
                                 </Link>
                                 <p>
@@ -33,8 +33,8 @@ function AnimatedLCard() {
                                 </p>
                             </div>
                             <div className="looking-btn">
-                                <Link to="/patient/booking" style={{ textDecoration: 'none' }}>
-                                    <Button className="btn2 btn-one2" style={{ width: "100%" }}>
+                                <Link to="/search" style={{ textDecoration: 'none' }}>
+                                    <Button className="btn2 btn-one2" style={{ width: "100%",cursor:"pointer" }} disabled>
                                         <span >Book Now</span>
                                     </Button>
                                 </Link>
@@ -53,19 +53,17 @@ function AnimatedLCard() {
                                 </div>
                             </div>
                             <div className="looking-info">
-                                <Link to="/patient/search-doctor" className="looking-link" style={{ textDecoration: 'none' }}>
-                                    Visit a Doctor
-                                </Link>
+                                <Link to="/" className="looking-link" style={{ textDecoration: 'none' }}>
+                                    Telemedicine                                </Link>
                                 <p>
-                                    We hire the best specialists to deliver top-notch diagnostic
-                                    services for you.
+                                    Enables virtual consultations with healthcare providers, reducing the need for in-person visits and increasing access to healthcare for patients in remote or underserved areas.
                                 </p>
                             </div>
                             <div className="looking-btn">
-                                <Link to="/patient/booking" style={{ textDecoration: 'none' }}>
-                                    <Button className="btn2 btn-one2" style={{ width: "100%" }}>
-                                        <span >Book Now</span>
-                                    </Button>
+                                <Link to="/" style={{ textDecoration: 'none' }}>
+                                <Button className="btn2 btn-one2" style={{ width: "100%" ,cursor:"pointer"}} disabled>
+                                    <span >Service Available</span>
+                                </Button>
                                 </Link>
                             </div>
                         </div>
@@ -74,26 +72,25 @@ function AnimatedLCard() {
 
                     {/* <div className="row" style={{ justifyContent: 'center', display: 'flex' }}> */}
                     <div className="col-lg-4 col-md-6" style={{ display: "flex" }}>
-                        <div className="looking-box hvr-bounce-to-bottom" style={{ width: "100%" }}>
+                        <div className="looking-box hvr-bounce-to-bottom" style={{ width: "100%", }}>
                             <div className="looking-icon">
                                 <div className="icon-inner">
                                     <LocalHospitalIcon />
                                 </div>
                             </div>
                             <div className="looking-info">
-                                <Link to="/patient/search-doctor" className="looking-link" style={{ textDecoration: 'none' }}>
-                                    Visit a Doctor
+                                <Link to="/" className="looking-link" style={{ textDecoration: 'none' }}>
+                                    Electronic Health Records
                                 </Link>
                                 <p>
-                                    We hire the best specialists to deliver top-notch diagnostic
-                                    services for you.
+                                    Allows for secure storage and easy access to patient medical information, including past medical history, current medications, and lab results
                                 </p>
                             </div>
                             <div className="looking-btn">
-                                <Link to="/patient/booking" style={{ textDecoration: 'none' }}>
-                                    <Button className="btn2 btn-one2" style={{ width: "100%" }}>
-                                        <span >Book Now</span>
-                                    </Button>
+                                <Link to="/" style={{ textDecoration: 'none' }}>
+                                <Button className="btn2 btn-one2" style={{ width: "100%",cursor:"pointer" }} disabled>
+                                    <span >Upcoming</span>
+                                </Button>
                                 </Link>
                             </div>
                         </div>

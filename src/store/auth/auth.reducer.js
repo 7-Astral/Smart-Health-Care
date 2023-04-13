@@ -7,6 +7,7 @@ const INITIAL_STATE = {
     signupSuccess:false,
     errorMessage: null,
     user: null,
+    doctor:null,
 };
 
 // Define scenarios for reducers.
@@ -44,7 +45,47 @@ const authReducer = (state = INITIAL_STATE, action) => {
             return {
                 ...state,
                 user: null,
+                doctor:null,
+                signinSuccess:false,
+                signupSuccess:false,
+                loading:false,
             };
+        case AuthActionTypes.UPDATE_REDUX_STORE:
+            return{
+                ...state,
+                user:action.payload.user,
+                doctor:action.payload.doctor,
+                signinSuccess:true,
+                loading:true,
+            }
+            case AuthActionTypes.DOCTOR_SIGNIN_SUCCESS:
+                return {
+                    ...state,
+                    signinSuccess: action.payload.signinSuccess,
+                    loading: action.payload.loading,
+                    doctor: action.payload.doctor,
+                };
+            case AuthActionTypes.DOCTOR_SIGNIN_FAILURE:
+                return {
+                    ...state,
+                    signinSuccess: action.payload.signinSuccess,
+                    loading: action.payload.loading,
+                    errorMessage: action.payload.err,
+                };
+            case AuthActionTypes.DOCTOR_SIGNUP_FAILURE:
+                return {
+                    ...state,
+                    signupSuccess: action.payload.signupSuccess,
+                    loading: action.payload.loading,
+                    errorMessage: action.payload.err,
+                };
+            case AuthActionTypes.DOCTOR_SIGNUP_SUCCESS:
+                return {
+                    ...state,
+                    signupSuccess: action.payload.signupSuccess,
+                    loading: action.payload.loading,
+                    doctor: action.payload.doctor,
+                };
         default:
             return state;
     }

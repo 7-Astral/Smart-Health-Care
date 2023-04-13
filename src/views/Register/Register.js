@@ -8,7 +8,9 @@ import { Link, useNavigate } from "react-router-dom";
 import { NotificationManager } from "react-notifications";
 import UserService from "../../services/user/user.service";
 import { useDispatch } from "react-redux";
-import { userSignup } from "../../store/auth/auth.actions";
+import { doctorSignup, userSignup } from "../../store/auth/auth.actions";
+import Checkbox from 'rsuite/Checkbox';
+import axios from "axios";
 
 function Register() {
   const [name, setName] = useState("");
@@ -17,11 +19,17 @@ function Register() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [phone, setPhone] = useState("");
   const [dob, setDob] = useState("");
+  const [gender, setGender] = useState("");
+  const [doctor, setDoctor] = useState(false);
+  const [file, setFile] = useState(null);
   const [isLoading, setLoading] = useState(false);
   const dispatch = useDispatch();
-  const navigate=useNavigate();
+  const navigate = useNavigate();
 
-  const submitHandler = (e) => {
+  useEffect(() => {
+    console.log(file);
+  }, [file])
+  const submitHandler = async (e) => {
     e.preventDefault();
     if (name === "") {
       NotificationManager.error("", "Please Enter Valid  Name", 3000);
@@ -42,17 +50,74 @@ function Register() {
     } else {
       setLoading(true);
       console.log("Done");
-      const signupPayload = {
-        name,
-        email,
-        dob,
-        phoneno:phone,
-        password,
-      }
-      dispatch(userSignup(signupPayload));
-      setLoading(false);
-      navigate('/login');
+      if (!doctor) {
 
+        const signupPayload = {
+          name,
+          email,
+          dob,
+          phoneno: phone,
+          password,
+        }
+        dispatch(userSignup(signupPayload));
+        setLoading(false);
+        NotificationManager.success("", "Successfully Registered", 2000);
+        navigate('/login');
+      }
+      else {
+
+        const formData = new FormData();
+        formData.append("file", file);
+
+        const res1 = await axios({
+          method: 'post',
+          url: 'http://localhost:6004/doctor/upload',
+          data: formData,
+          headers: {
+            "Content-Type": "multipart/form-data",
+          }
+        });
+        const signupPayload = {
+          name,
+          email,
+          dob,
+          phoneno: phone,
+          password,
+          gender,
+          file: res1.data.file,
+          cloud_id: res1.data.cloud_id,
+        }
+        dispatch(doctorSignup(signupPayload));
+        // const formData = new FormData();
+        // // formData.append("name", signupPayload.name);
+        // // formData.append("passworrd", signupPayload.password);
+        // // formData.append("email", signupPayload.email);
+        // // formData.append("phoneno", signupPayload.phoneno);
+        // // formData.append("dob", signupPayload.dob);
+        // formData.append("file", signupPayload.file);
+        // // formData.append("gender", signupPayload.gender);
+        // for (const value of formData.values()) {
+        //   console.log(value);
+        // };
+        // const config = {
+        //   headers: {
+        //     "Content-type": "multipart/form-data",
+        //   },
+        // };
+        // const res=await axios.post(
+        //   `http://localhost:6004/doctor/register`,
+        //   formData,
+        //   config
+        // );
+
+
+
+        console.log("RS", res1)
+        setLoading(false);
+
+        NotificationManager.success("", "Successfully Registered", 2000);
+        navigate('/login');
+      }
     }
   };
   return (
@@ -65,7 +130,7 @@ function Register() {
           <CircularProgress color="inherit" />
         </Backdrop>
       )}
-      <div className="RegisterContainer container">
+      <div className="RegisterContainer container" style={!doctor ? { height: "130vh" } : {}}>
         <div
           className="RegisterWrapper row rw1"
           style={{ flexDirection: "row-reverse" }}
@@ -82,65 +147,145 @@ function Register() {
               }}
             >
               <h3>Register to Your Account</h3>
-              <div className="RegisterFormInput">
-                <TextField
-                  id="standard-basic1"
-                  label="Name"
-                  placeholder="Name"
-                  variant="outlined"
-                  onChange={(e) => setName(e.target.value)}
-                  sx={{ width: "100%" }}
-                />
-                <TextField
-                  id="standard-basic2"
-                  label="Email"
-                  placeholder="Email"
-                  variant="outlined"
-                  type="email"
-                  onChange={(e) => setEmail(e.target.value)}
-                  sx={{ width: "100%" }}
-                />
+              {!doctor ?
+                <div className="RegisterFormInput">
+                  <TextField
+                    id="standard-basic1"
+                    label="Name"
+                    placeholder="Name"
+                    variant="outlined"
+                    onChange={(e) => setName(e.target.value)}
+                    sx={{ width: "100%" }}
+                  />
+                  <TextField
+                    id="standard-basic2"
+                    label="Email"
+                    placeholder="Email"
+                    variant="outlined"
+                    type="email"
+                    onChange={(e) => setEmail(e.target.value)}
+                    sx={{ width: "100%" }}
+                  />
 
-                <TextField
-                  id="standard-basic3"
-                  label="Phone"
-                  type="number"
-                  variant="outlined"
-                  onChange={(e) => setPhone(e.target.value)}
-                  sx={{ width: "100%" }}
-                />
-                <TextField
-                  id="standard-basic4"
-                  label="Password"
-                  type="password"
-                  variant="outlined"
-                  onChange={(e) => setPassword(e.target.value)}
-                  sx={{ width: "100%" }}
-                />
-                <TextField
-                  id="standard-basic1"
-                  label="Date of Birth"
-                  placeholder="BirthDate"
-                  variant="outlined"
-                  onChange={(e) => setDob(e.target.value)}
-                  sx={{ width: "100%" }}
-                />
-                <TextField
-                  id="standard-basic5"
-                  label="Confirm Password"
-                  type="password"
-                  variant="outlined"
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  sx={{ width: "100%" }}
-                />
-                <Button
-                  variant="contained"
-                  disableElevation
-                  onClick={(event) => submitHandler(event)}
-                >
-                  Continue
-                </Button>
-              </div>
+                  <TextField
+                    id="standard-basic3"
+                    label="Phone"
+                    type="number"
+                    variant="outlined"
+                    onChange={(e) => setPhone(e.target.value)}
+                    sx={{ width: "100%" }}
+                  />
+                  <TextField
+                    id="standard-basic4"
+                    label="Password"
+                    type="password"
+                    variant="outlined"
+                    onChange={(e) => setPassword(e.target.value)}
+                    sx={{ width: "100%" }}
+                  />
+                  <TextField
+                    id="standard-basic1"
+                    label="Date of Birth"
+                    placeholder="BirthDate"
+                    variant="outlined"
+                    onChange={(e) => setDob(e.target.value)}
+                    sx={{ width: "100%" }}
+                  />
+                  <TextField
+                    id="standard-basic5"
+                    label="Confirm Password"
+                    type="password"
+                    variant="outlined"
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    sx={{ width: "100%" }}
+                  />
+                  <Checkbox onChange={() => setDoctor(!doctor)} checked={doctor}>Are You Doctor ?</Checkbox>
+                </div> :
+                <div className="RegisterFormInput" style={{ flexDirection: "row", display: "flex", gap: 10 }}>
+                  <div style={{ gap: "10px" }}>
+                    <TextField
+                      id="standard-basic1"
+                      label="Name"
+                      placeholder="Name"
+                      variant="outlined"
+                      onChange={(e) => setName(e.target.value)}
+                      sx={{ width: "100%", marginBottom: "10px" }}
+                    />
+                    <TextField
+                      id="standard-basic2"
+                      label="Email"
+                      placeholder="Email"
+                      variant="outlined"
+                      type="email"
+                      onChange={(e) => setEmail(e.target.value)}
+                      sx={{ width: "100%", marginBottom: "10px" }}
+                    />
+
+                    <TextField
+                      id="standard-basic3"
+                      label="Phone"
+                      type="number"
+                      variant="outlined"
+                      onChange={(e) => setPhone(e.target.value)}
+                      sx={{ width: "100%", marginBottom: "10px" }}
+                    />
+                    <TextField
+                      id="standard-basic3"
+                      label="Gender"
+                      type="string"
+                      variant="outlined"
+                      onChange={(e) => setGender(e.target.value)}
+                      sx={{ width: "100%", marginBottom: "10px" }}
+                    />
+                    <input
+                      type="file"
+                      name="image"
+                      id="image"
+                      onChange={(e) => setFile(e.target.files[0])}
+                    />
+                  </div>
+                  <div style={{ gap: "10px" }}>
+                    <TextField
+                      id="standard-basic4"
+                      label="Password"
+                      type="password"
+                      variant="outlined"
+                      onChange={(e) => setPassword(e.target.value)}
+                      sx={{ width: "100%", marginBottom: "10px" }}
+                    />
+                    <TextField
+                      id="standard-basic1"
+                      label="Date of Birth"
+                      placeholder="BirthDate"
+                      variant="outlined"
+                      onChange={(e) => setDob(e.target.value)}
+                      sx={{ width: "100%", marginBottom: "10px" }}
+                    />
+                    <TextField
+                      id="standard-basic5"
+                      label="Confirm Password"
+                      type="password"
+                      variant="outlined"
+                      onChange={(e) => setConfirmPassword(e.target.value)}
+                      sx={{ width: "100%", marginBottom: "10px" }}
+                    />
+                    <div style={{ height: "57px", display: 'flex', alignItems: 'center' }}>
+                      <Checkbox onChange={() => setDoctor(!doctor)} checked={doctor} >Are You Doctor ?</Checkbox>
+                    </div>
+                    <div style={{ height: "32px", display: 'none', alignItems: 'center' }}>
+                      <Checkbox onChange={() => setDoctor(!doctor)} checked={doctor} >Are You Doctor ?</Checkbox>
+                    </div>
+                  </div>
+                </div>
+              }
+              <Button
+                variant="contained"
+                disableElevation
+                onClick={(event) => submitHandler(event)}
+                style={{ backgroundColor: '#03acf2', color: "white" }}
+              >
+                Continue
+              </Button>
               <div
                 style={{
                   position: "relative",
@@ -189,9 +334,7 @@ function Register() {
               speed={1}
             />
             <p>
-              Lorem Ipsum is simply dummy text of the printing and typesetting
-              industry. Lorem Ipsum has been the industry's standard dummy text
-              ever since the 1500s
+              Welcome to [Healthcare Facility Name]! Our team of healthcare professionals is committed to providing high-quality, compassionate care to our patients. We understand that healthcare can be a complex and sometimes overwhelming experience, which is why we strive to make each patient feel comfortable and supported.
             </p>
             <div>
               <img src={RegisterIlu1} alt="" />

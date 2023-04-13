@@ -57,9 +57,12 @@ function Messenger() {
     const getFriends = async () => {
       try {
         const res = await axios.get(`http://localhost:6004/user/getAllUsers`);
+        const res1 = await axios.get(`http://localhost:6004/doctor/getAllDoctors`);
+
         console.log(res)
         const df = res.data.data.filter(e => e._id !== auth.user?._id)
-        setFriends(df);
+        const df1 = res1.data.data.filter(e => e._id !== auth.doctor?._id)
+        setFriends([...df,...df1]);
       } catch (err) {
         console.log(err);
       }

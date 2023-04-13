@@ -3,12 +3,12 @@ import "./Login.scss";
 import LoginIlu1 from "../../assets/Image/Login_1.jpg";
 import { TypeAnimation } from "react-type-animation";
 import TextField from "@mui/material/TextField";
-import { Button, CircularProgress, Backdrop } from "@mui/material";
+import { Button, CircularProgress, Backdrop, Checkbox } from "@mui/material";
 import { Link } from "react-router-dom";
 import GoogleLogo from "../../assets/Image/Google_LOGO.png";
 import { NotificationManager } from "react-notifications";
 import { useDispatch, useSelector } from "react-redux";
-import { userSignin } from "../../store/auth/auth.actions"
+import { doctorSignin, userSignin } from "../../store/auth/auth.actions"
 import { selectSigninStatus } from "../../store/auth/auth.selectors"
 import { useNavigate } from "react-router-dom";
 
@@ -18,7 +18,8 @@ function Login() {
   const [password, setPassword] = useState("");
   const [isLoading, setLoading] = useState(false);
   const navigate = useNavigate();
-  const [user,setUser]=useState(selectSigninStatus.user)
+  const [user, setUser] = useState(selectSigninStatus.user);
+  const [doctor,setDoctor]=useState(false);
   const select = useSelector(state => state.auth)
 
   const submitHandler = (e) => {
@@ -35,14 +36,22 @@ function Login() {
         email: name,
         password: password,
       }
-      dispatch(userSignin(userPayload));
+      if(doctor){
+        dispatch(doctorSignin(userPayload));
+      }else{
+        dispatch(userSignin(userPayload));
+      }
       setLoading(false);
-     console.log("L",selectSigninStatus.auth,select)
+      NotificationManager.success("", "Successfully Login", 2000);
+      console.log("L", selectSigninStatus.auth, select)
     }
   };
   useEffect(() => {
-    select.signinSuccess && navigate("/message", { state: { user:select.user } }) 
-  }, [select.user?._id])
+    select.signinSuccess && navigate("/", { state: { user: select.user } })
+  }, [select.user?._id]);
+  useEffect(() => {
+    select.signinSuccess && navigate("/", { state: { doctor: select.doctor } })
+  }, [select.doctor?._id])
   return (
     <>
       {isLoading && (
@@ -76,6 +85,9 @@ function Login() {
                     onChange={(e) => setPassword(e.target.value)}
                     sx={{ width: "100%" }}
                   />
+                  <div style={{ height: "57px", display: 'flex', alignItems: 'center' }}>
+                    <Checkbox onChange={() => setDoctor(!doctor)} checked={doctor} ></Checkbox><span>Are You Doctor ?</span>
+                  </div>
                   <Button
                     variant="contained"
                     disableElevation
@@ -144,7 +156,7 @@ function Login() {
                 speed={1}
               />
               <TypeAnimation
-                sequence={["Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dumm text ever since the 1500s", 1000, "", 1000]}
+                sequence={["Welcome to Smart Health Care! Our team of healthcare professionals is committed to providing high-quality, compassionate care to our patients. We understand that healthcare can be a complex and sometimes overwhelming experience, which is why we strive to make each patient feel comfortable and supported.", 1000, "", 1000]}
                 wrapper="p"
                 cursor={true}
                 repeat={Infinity}

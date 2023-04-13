@@ -9,5 +9,6 @@ export const selectSigninStatus = createSelector([selectAuth], (auth) => {
         error: auth.errorMessage,
         user: auth.user,
         auth:auth,
+        doctor:auth.doctor
     };
 });

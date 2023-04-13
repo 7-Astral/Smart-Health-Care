@@ -24,9 +24,7 @@ function Footer() {
                 </div>
                 <div className="footer-about-content">
                   <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                    do eiusmod tempor incididunt ut labore et dolore magna
-                    aliqua.{" "}
+                  Our mission is to provide compassionate, high-quality health care to all our patientsYour health is our top priority. We are committed to providing the best possible care for all of our patients
                   </p>
                   <div className="social-icon">
                     <ul>
@@ -67,7 +65,7 @@ function Footer() {
                 <ul>
                   <li>
 
-                    <Link to="/patient/search-doctor"><KeyboardDoubleArrowRightIcon htmlColor="#ffffff" />Search for Doctors</Link>
+                    <Link to="/search"><KeyboardDoubleArrowRightIcon htmlColor="#ffffff" />Search for Doctors</Link>
                   </li>
                   <li>
 
@@ -79,12 +77,12 @@ function Footer() {
                   </li>
                   <li>
 
-                    <Link to="/patient/booking"><KeyboardDoubleArrowRightIcon htmlColor="#ffffff" />Booking</Link>
+                    <Link to="/search"><KeyboardDoubleArrowRightIcon htmlColor="#ffffff" />Booking</Link>
                   </li>
-                  <li>
+                  {/* <li>
 
                     <Link to="/patient/dashboard"><KeyboardDoubleArrowRightIcon htmlColor="#ffffff" />Patient Dashboard</Link>
-                  </li>
+                  </li> */}
                 </ul>
               </div>
             </div>
@@ -94,19 +92,19 @@ function Footer() {
                 <h2 className="footer-title">For Doctors</h2>
                 <ul>
                   <li>
-                    <Link to="/doctor/appointments"> <KeyboardDoubleArrowRightIcon htmlColor="#ffffff" />Appointments</Link>
+                    <Link to="/doc-dashboard/d1"> <KeyboardDoubleArrowRightIcon htmlColor="#ffffff" />Appointments</Link>
                   </li>
                   <li>
-                    <Link to="/doctor/chat-doctor"> <KeyboardDoubleArrowRightIcon htmlColor="#ffffff" />Chat</Link>
+                    <Link to="/message"> <KeyboardDoubleArrowRightIcon htmlColor="#ffffff" />Chat</Link>
                   </li>
                   <li>
                     <Link to="/login"> <KeyboardDoubleArrowRightIcon htmlColor="#ffffff" />Login</Link>
                   </li>
                   <li>
-                    <Link to="/doctor/doctor-register"> <KeyboardDoubleArrowRightIcon htmlColor="#ffffff" />Register</Link>
+                    <Link to="/register"> <KeyboardDoubleArrowRightIcon htmlColor="#ffffff" />Register</Link>
                   </li>
                   <li>
-                    <Link to="/doctor/doctor-dashboard"> <KeyboardDoubleArrowRightIcon htmlColor="#ffffff" />Doctor Dashboard</Link>
+                    <Link to="/doc-dashboard"> <KeyboardDoubleArrowRightIcon htmlColor="#ffffff" />Doctor Dashboard</Link>
                   </li>
                 </ul>
               </div>

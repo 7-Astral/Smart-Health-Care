@@ -1,5 +1,5 @@
 import { Button, Modal, Tab, Tabs } from "@mui/material";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import DList from "../../components/DList/DList";
 import "./Profile.scss";
 import Box from "@mui/material/Box";
@@ -10,6 +10,8 @@ import TimeTable from "../../components/DocProfile/TimeTable/TimeTable";
 import Review from "../../components/DocProfile/Review/Review";
 import Overview from "../../components/DocProfile/Overview/Overview";
 import Location from "../../components/DocProfile/Location/Location";
+import { useLocation } from 'react-router-dom'
+
 function a11yProps(index) {
   return {
     id: `simple-tab-${index}`, 
@@ -18,11 +20,16 @@ function a11yProps(index) {
 }
 
 function Profile() {
+  const location = useLocation()
+  const { doctor } = location.state
   const [open, setOpen] = React.useState(false);
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
   const [value, setValue] = React.useState(0);
 
+  useEffect(()=>{
+    console.log(doctor)
+  },[])
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
@@ -41,7 +48,7 @@ function Profile() {
   return (
     <div className="profileWrapper">
       <div className="container">
-        <DList option={true} handleOpen={handleOpen} />
+       <DList address={doctor.contact} service={doctor.service}  name={doctor.name} file={doctor.file} doctor={doctor} option={true} handleOpen={handleOpen} />
         <div className="">
           <div className="main-info">
             <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
@@ -59,13 +66,13 @@ function Profile() {
               </Tabs>
             </Box>
             <TabPanel value={value} index={0}>
-              <Overview />
+              <Overview  overview={doctor} />
             </TabPanel>
             <TabPanel value={value} index={1}>
               <Location />
             </TabPanel>
             <TabPanel value={value} index={2}>
-              <Review />
+              <Review  doctor={doctor}/>
             </TabPanel>
             <TabPanel value={value} index={3}>
               <TimeTable />

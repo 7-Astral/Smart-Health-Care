@@ -1,0 +1,103 @@
+.docdashContainer {
+  margin-top: 90px;
+}
+.modeldiv::-webkit-scrollbar {
+  display: none;
+}
+.slot {
+  margin: 8px;
+  padding: 8px;
+  width: 250px;
+  border: 3px solid #e91e63;
+  border-radius: 5px;
+  text-align: center;
+  background-color: #f8bbd0;
+}
+.slot p {
+  margin-bottom: 0 !important;
+  color: #e91e63;
+  font-weight: 580;
+}
+.breadcrumb-bar {
+  background-color: #15558d;
+  padding: 15px 0;
+  height:70px
+}
+.breadcrumb-bar .breadcrumb-title {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  margin: -5px 0 0;
+}
+.page-breadcrumb ol {
+  background-color: transparent;
+  font-size: 12px;
+  margin-bottom: 0;
+  padding: 0;
+}
+.page-breadcrumb ol li a {
+  color: #fff;
+}
+.page-breadcrumb ol li.active {
+  color: #fff;
+}
+.page-breadcrumb .breadcrumb-item + .breadcrumb-item:before {
+color: #fff;
+font-size: 10px;
+}
+
+.card {
+  border: 1px solid #f0f0f0;
+  margin-bottom: 1.875rem;
+}
+.card-body {
+padding: 1.5rem;
+}
+.RCP .indicator-volume {
+  position: absolute;
+  position: absolute;
+  top: 30px;
+  margin-top: 0px;
+  left: 35px;
+  width: 28px;
+}
+.RCP{
+  margin-right: 5px;width:105px !important}	
+.RCP svg{width:100px;position:relative;height:100px}
+
+.RCP .indicator-volume{position: absolute;
+position: absolute;
+  top: 30px;
+  margin-top: 0px;
+  left: 35px;
+  width: 28px;
+
+}
+
+.dash-widget {
+	-webkit-box-align: center;
+	-ms-flex-align: center;
+	align-items: center;
+	display: -webkit-box;
+	display: -ms-flexbox;
+	display: flex;
+}
+.circle-bar {
+    margin-right: 15px;
+}
+.dct-border-rht {
+	border-right: 1px solid #f0f0f0;
+}
+.dash-widget h6 {
+    font-size: 16px;
+    font-weight: 400;
+}
+.dash-widget h3 {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+.dash-widget p {
+	color: #757575;
+    font-size: 14px;
+	margin-bottom: 0;
+}

@@ -1,0 +1,61 @@
+.breadcrumb-bar {
+    background-color: #15558d;
+    padding: 15px 0;
+    height:70px
+  }
+  .breadcrumb-bar .breadcrumb-title {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    margin: -5px 0 0;
+  }
+  .page-breadcrumb ol {
+    background-color: transparent;
+    font-size: 12px;
+    margin-bottom: 0;
+    padding: 0;
+  }
+  .page-breadcrumb ol li a {
+    color: #fff;
+  }
+  .page-breadcrumb ol li.active {
+    color: #fff;
+  }
+  .page-breadcrumb .breadcrumb-item + .breadcrumb-item:before {
+  color: #fff;
+  font-size: 10px;
+  }
+  .reviewWrapper {
+    border: 5px solid #f5f7fc;
+    margin-top: 20px;
+    padding-bottom: 10px;
+    margin-right: 20px;
+    // max-width:max-content;
+    ul {
+      li {
+        list-style: none;
+      }
+      margin: 0;
+      padding: 0;
+    }
+  }
+  .review {
+    margin-left: 16px;
+    width: 100%;
+ 
+    div {
+      span {
+        display: inline-block;
+        font-weight: 600;
+        color: #272b41;
+        text-transform: capitalize;
+      }
+    }
+    p {
+      color: #757575;
+      margin-top: 15px;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+  }
+    

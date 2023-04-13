@@ -1,0 +1,137 @@
+.videoContent {
+  padding: 30px;
+  height: 100vh;
+  margin-top: 90px;
+  position: relative;
+  z-index: 20;
+}
+// .VideoWrapper {
+//   display: grid;
+//   grid-template-columns: 1fr 1fr;
+//   column-gap: 1em;
+//   width: 100%;
+//   padding: 10px;
+//   video {
+//     width: 100%;
+//     height: 100%;
+//     border: 2px solid greenyellow;
+//     background-color: rgb(63, 62, 62);
+//   }
+// }
+.video1 {
+  width: 100%;
+  height: 100%;
+  padding: 30px;
+  position: relative;
+  .userVideo {
+    bottom: 0;
+    left: 0;
+    overflow: auto;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 10;
+  }
+  video {
+    width: 100%;
+    height: 100%;
+    background-color: rgb(63, 62, 62);
+  }
+}
+// .mainScreen {
+//   border: 2px solid #fff;
+//   display: flex;
+//   flex-wrap: wrap;
+//   justify-content: center;
+//   padding: 10px;
+//   width: 90%;
+//   .container1 {
+//     height: 40%;
+//     width: 50%;
+//     video {
+//       width: 100%;
+//       border-radius: 40px;
+//     }
+//   }
+// }
+
+.container1 {
+  // display: grid;
+  // grid-template-columns:2fr;
+  // column-gap: 1em;
+  position: relative;
+  width: 100%;
+  padding: 10px;
+  div{
+    max-width: 730px;
+    width:70%;
+  video {
+    // grid-column: 2 span;
+  
+     width: 100%;
+    height: 100%;
+    border-radius: 40px;
+    background-color: rgb(63, 62, 62);
+  }
+}
+}
+
+.vfooter {
+  width: 730px;
+  background-color: #fff;
+  padding: 15px;
+}
+
+.item-content {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+.call-end {
+  button {
+    height: 42px;
+    padding: 0;
+    min-width: 24px;
+    background-color: #fff;
+    &:hover {
+      background-color: #fff;
+    }
+  }
+  svg {
+    height: 40px;
+    color: #fff;
+    width: 40px;
+    border-radius: 50%;
+    padding: 8px;
+    background-color: #f06060 !important;
+  }
+}
+.call-end1 {
+  button {
+    height: 42px;
+    padding: 0;
+    min-width: 24px;
+    background-color: #fff;
+    &:hover {
+      background-color: #fff;
+    }
+  }
+  svg {
+    height: 40px;
+    color: #fff;
+    width: 40px;
+    border-radius: 50%;
+    padding: 8px;
+    background-color: #303030 !important;
+    &:hover {
+      background-color: #4caf50 !important;
+    }
+  }
+}
+
+.uVideo {
+  width: 220px;
+  video {
+    width: 100%;
+  }
+}

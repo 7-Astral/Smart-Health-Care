@@ -21,7 +21,7 @@ const Participant = ({ participant }) => {
         setVideoTracks((videoTracks) => [...videoTracks, track]);
       } else if (track.kind === "audio") {
         setAudioTracks((audioTracks) => [...audioTracks, track]);
-        console.log("Audioo Track",audioTracks)
+        console.log("Audioo Track", audioTracks)
       }
     };
 
@@ -30,7 +30,7 @@ const Participant = ({ participant }) => {
         setVideoTracks((videoTracks) => videoTracks.filter((v) => v !== track));
       } else if (track.kind === "audio") {
         setAudioTracks((audioTracks) => audioTracks.filter((a) => a !== track));
-        console.log("Un Subscibe Audioo Track",audioTracks)
+        console.log("Un Subscibe Audioo Track", audioTracks)
 
       }
     };
@@ -67,8 +67,12 @@ const Participant = ({ participant }) => {
 
   return (
     <div className="participant">
-      <h3>{participant.identity}</h3>
-      <video ref={videoRef} autoPlay={true} />
+      <div style={{display:"flex",justifyContent:"center"}}>
+        <h3 style={{fontWeight:500,fontSize:26,paddingRight:300}}>{participant.identity}</h3>
+      </div>
+      <div style={{ display: "flex", justifyContent: "center" }}>
+        <video ref={videoRef} autoPlay={true} width={400} style={{ borderRadius: "20px" }} />
+      </div>
       <audio ref={audioRef} autoPlay={true} muted={false} />
     </div>
   );

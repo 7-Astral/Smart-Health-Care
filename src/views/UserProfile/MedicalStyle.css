@@ -1,0 +1,142 @@
+.card {
+    border: 1px solid #f0f0f0;
+    margin-bottom: 1.875rem;
+}
+.card-body {
+	padding: 1.5rem;
+}
+.card-title {
+    margin-bottom: 15px;
+}
+.card-header {
+	border-bottom: 1px solid #f0f0f0;
+	padding: 1rem 1.5rem;
+}
+.card-footer {
+	background-color: #fff;
+	border-top: 1px solid #f0f0f0;
+	padding: 1rem 1.5rem;
+}
+.card .card-header {
+    background-color: #fff;
+    border-bottom: 1px solid #f0f0f0;
+}
+.card .card-header .card-title {
+    margin-bottom: 0;
+}
+.bg-danger-light {
+	background-color: rgba(242, 17, 54,0.12) !important;
+	color: #e63c3c !important;
+}
+.btn {
+    display: inline-block;
+    font-weight: 400;
+    color: #212529;
+    text-align: center;
+    vertical-align: middle;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    background-color: transparent;
+    border: 1px solid transparent;
+    padding: .375rem .75rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    border-radius: .25rem;
+    transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+}
+.btn-group-sm>.btn, .btn-sm {
+    padding: .25rem .5rem;
+    font-size: .875rem;
+    line-height: 1.5;
+    border-radius: .2rem;
+}
+
+.custom-medicalrecord-modal .modal-header {
+	margin: 1.5rem 1.5rem 0 1.5rem; 
+	padding: 0 0 1rem;
+	border-color: #e5e5e5;
+}
+.custom-medicalrecord-modal .form-control,
+.custom-medicalrecord-modal .select2-container .select2-selection--single,
+.custom-medicalrecord-modal .bootstrap-tagsinput  {
+	background-color: #f5f5f7;
+	border-color: #f5f5f7;
+}
+.upload-medical-records {
+	position: relative;
+}
+.upload-medical-records input[type="file"] {
+	position: absolute;
+	left: 0;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+	cursor: pointer;
+}
+.upload-medical-records .dropzone {
+	display: flex;
+	display: -webkit-flex;
+	align-items: center;
+	-webkit-align-items: center;
+	justify-content: center;
+	-webkit-justify-content: center;
+	flex-wrap: wrap;
+	-webkit-flex-wrap: wrap;
+	min-height: 180px;
+}
+.upload-medical-records .dropzone h5,
+.upload-medical-records .dropzone h6 {
+	color: #7c7c7c;
+	margin-bottom: 3px;
+}
+.upload-medical-records .dropzone h6 span {
+	text-decoration: underline;
+}
+.upload-file-value {
+	margin-top: 25px;
+	color: #4c4c4c;
+}
+.custom-medicalrecord-modal .bootstrap-tagsinput.focus {
+	border-color: #f5f5f7;
+}
+.custom-medicalrecord-modal .bootstrap-tagsinput .tag {
+	margin-bottom: 0;
+	border-radius: 50px;
+	background-color: #e8f4ff !important;
+	border-color: #e8f4ff;
+	color: #11549a;
+	font-weight: 500;
+	padding: 9px 15px;
+}
+.custom-medicalrecord-modal .bootstrap-tagsinput .tag [data-role="remove"] {
+	background-color: #f5faff;
+	border-radius: 50px;
+	width: 20px;
+	height: 20px;
+	display: inline-block;
+	font-size: 13px;
+	line-height: 20px;
+}
+.custom-medicalrecord-modal .submit-btn {
+	min-width: 300px;
+}
+.tab-view .nav-item.active {
+    background: none;
+    color: #20c0f3;
+    border-bottom: 3px solid #20c0f3;
+}
+.add-new-btn {
+    background-color: #003087;
+    border-radius: 30px;
+    color: #fff;
+    display: inline-block;
+    font-weight: 500;
+    margin-bottom: 20px;
+    padding: 10px 20px;
+    text-decoration: none;
+}

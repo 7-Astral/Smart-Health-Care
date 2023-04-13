@@ -7,6 +7,7 @@ import { Button } from "@mui/material";
 //import { join } from 'path';
 import axios from 'axios'
 import VideoChat from "./Video/VideoChat"
+import { NotificationManager } from "react-notifications";
 const { connect, createLocalTracks } = require('twilio-video');
 
 function VS() {
@@ -52,6 +53,15 @@ function VS() {
         })
     }
 
+    const verifyCode = () => {
+        axios.post('http://localhost:5003/api/video/room', { roomName: JSON.stringify(roomName) }).then(res => {
+            setRoom(res);
+            console.log("RES", res)
+            //setRoomName(res.data.room.uniqueName);
+        }).catch(error => {
+            console.log(error);
+        })
+    }
     const getToken = async () => {
         try {
             const response = await fetch("http://localhost:5003/api/video/token", {
@@ -73,27 +83,9 @@ function VS() {
         <div className='vsWrapper'>
             <div className='container'>
                 <div className="row">
-                    <div className="col-md-7 col-lg-8 col-xl-9">
+                    {/* <div className="col-md-7 col-lg-8 col-xl-9"> */}
+                    <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "100%", boxShadow: "rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px" }}>
                         <VideoChat counter={counter} />
-                    </div>
-                    <div className="vfooter">
-                        <div className="item-content">
-                            <div className="call-end1">
-                                <Button variant="contained" disableElevation>
-                                    <MicIcon fontSize="medium" />
-                                </Button>
-                            </div>
-                            <div className="call-end">
-                                <Button variant="contained" disableElevation>
-                                    <CallEndIcon fontSize="medium" />
-                                </Button>
-                            </div>
-                            <div className="call-end1">
-                                <Button variant="contained" disableElevation>
-                                    <VideocamOffIcon fontSize="medium" />
-                                </Button>
-                            </div>
-                        </div>
                     </div>
                 </div>
 

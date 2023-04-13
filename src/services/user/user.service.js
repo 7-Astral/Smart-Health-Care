@@ -1,4 +1,5 @@
 import { http } from "../../services/app/app.service";
+import axios from 'axios';
 
 const UserService = {
 
@@ -12,6 +13,12 @@ const UserService = {
             .then((res) => res.data)
             .catch((error) => ({ error }));
     },
+    signIn1: (signInData) => {
+
+        return http.post("/doctor/login", signInData)
+            .then((res) => res.data)
+            .catch((error) => ({ error }));
+    },
 
     /**
      * User Sign Up api call
@@ -20,6 +27,12 @@ const UserService = {
     signUp: (signUpData) => {
         return http
             .post("/user/registerUser", signUpData)
+            .then((res) => res.data)
+            .catch((error) => ({ error }));
+    },
+    signUp1: (signUpData) => {
+        return http
+            .post("/doctor/register", signUpData)
             .then((res) => res.data)
             .catch((error) => ({ error }));
     },
